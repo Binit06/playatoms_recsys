@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+catboost_info/
+tags
+run.sh
+val_p1.csv
+val_log.csv
+val_q90.csv
+data/
