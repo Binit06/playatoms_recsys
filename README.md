@@ -1,9 +1,9 @@
 ### One Page Summary
 
 #### Problem
-Atoms is a swipe-able feed of infinite scroll able games that consist of games with the timing between 1 to 3 mins. It has mostly taken inspirations from TikTok infinite video scroll and game mechanics that are more of roblox style small games.
+As we know atoms is a swipe-able feed of infinite scroll able games that consist of games with timing between 1 to 3 mins. It has more or less taken inspirations from TikTok's infinite video scroll and game mechanics that are more of roblox style small games.
 
-We are dividing atoms into two different layers
+I have divided atoms into two different layers as per my assumptions
 1. **Application Layer** : Consists of preview videos, swipes, watch time, and **Play Now** taps
 2. **Game play Layer** : Consists of session_duration, leader board, score_percentile, replays, shares, friend challenges
 
@@ -11,9 +11,7 @@ The problem lies with how a game is perceived a game can have a very flashy vide
 
 #### Core Insight
 
-The main idea that has been used for the recommendation system designed is this concept of
-
-Separating the "Did the Video get a tap?" from "Was the game actually fun after the tap?" and then decompose the engagement into more purposeful questions while at the same time separating the `long term baseline` with `recent baseline`.
+I have used the core idea of separating the question "Did the Video get a tap?" from "Was the game actually fun after the tap?" and then break down the engagement into more purposeful questions while at the same time separating the `long term baseline` with `recent baseline`.
 
 Since for people preferences change with time, using the full user history for giving recommendation will always take into consideration the things that user had liked in the past while more or less ignoring the preferences that user might have as of now.
 
