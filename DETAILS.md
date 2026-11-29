@@ -10,12 +10,11 @@ See [`README.md`](README.md) for the full design write-up, architecture diagram,
 * `hypothesis1.py` — Hypothesis 1: adds WSFR-style dual-window z-score deviations (`season` vs. `7-day recent`) and user-attribute residuals.
 * `hypothesis2.py` — Hypothesis 2: adapts WSFR multi-quantile prediction to zero-inflated clicks (`86.8%` zeros) via 3 regimes (`P(rel >= 1)`, `RMSE` on `log1p(gain)`, `Quantile:alpha=0.90` on `log1p(gain)`).
 * `hypothesis3.py` — Hypothesis 3: adds live 3-impression session prefix context and exact `(user, game)` repeat memory.
-* `hypothesis4.py` — Hypothesis 4: adds social (`friends.csv`), clickbait separation (`g_post_gain`, `g_qq_rate`), `Skill x Difficulty`, per-attribute residuals, slate-relative centering, and log deduplication / zero-slate filtering.
-* `main.py` — Final runner supporting `--split val`, `--split test` (default: `test`, training on `train_impressions.csv` + `val_events.csv` and writing `rankings_test.csv`), and `--data-dir`.
+* `main.py` — Hypothesis 4 + final self-contained runner: adds social (`friends.csv`), clickbait separation (`g_post_gain`, `g_qq_rate`), `Skill x Difficulty`, per-attribute residuals, slate-relative centering, log deduplication / zero-slate filtering, and supports `--split val`, `--split test` (default: `test`, training on `train_impressions.csv` + `val_events.csv` and writing `rankings_test.csv`), and `--data-dir`.
 
 ## Setup & Dataset Placement (Option B: Standalone Repo)
 
-`main.py` and `hypothesis4.py` automatically look for the assignment's `data/` folder in three places (in order):
+`main.py` automatically looks for the assignment's `data/` folder in three places (in order):
 1. `ATOMS_DATA_DIR` environment variable (or `--data-dir /path/to/data` on `main.py`)
 2. `./data/` inside the cloned repository root
 3. `../data/` alongside the cloned repository root
@@ -51,7 +50,7 @@ python main.py --split test
 | Hypothesis 1 (Dual-Window) | `hypothesis1.py` | `0.4758` | `0.3971` | `0.0225` | `0` |
 | Hypothesis 2 (`val_log` / 3-Regime) | `hypothesis2.py` | `0.4770` / `0.4749` | `0.3763` / `0.3816` | `0.0197` / `0.0220` | `0` |
 | Hypothesis 3 (+ Prefix & `(u,g)`) | `hypothesis3.py` | `0.4856` | `0.4038` | `0.0190` | `0` |
-| **Hypothesis 4 (+ Domain & Hygiene)** | **`hypothesis4.py` / `main.py`** | **`0.5218`** | **`0.4397`** | **`0.0200`** | **`0`** |
+| **Hypothesis 4 (+ Domain & Hygiene)** | **`main.py`** | **`0.5218`** | **`0.4397`** | **`0.0200`** | **`0`** |
 
 ## Held-Out Test Output
 

@@ -132,7 +132,31 @@ flowchart TB
     Resp -.->|"Impression / Play"| Session
     Resp -.->|"Event Stream"| Logs
 ```
-
+1. **User Understanding** : 
+	- A player's profile uses these groups to determine a profile hash
+	- **discovery** (`watch_ms`, `play_now` tap rate)
+	- **gameplay** (`season` + `7-day residual gain`, `score_percentile`)
+	- **social** (`friends`)
+2. **Game Understanding** :
+	- The game is represented using static metadatas (`mecahnic`, `family`, `theme` etc.)
+	- `video_pull_rate` is used as a metric to determine factors such as how much a video brings user into the game
+	- `gameplay payoff` is used to determine is the game actually good.
+3. **Candidate Selection** :
+	- **Candidate Generation** : pulling about 100 candidate from all the games by using factors such as `user-attribute matches`, `friend played games`, `favouraite repeats`, `under exposed games`.
+	- **Ranking** : These data are then scored in one batch with Cat Boost.
+	- **Why & Trade Offs** : At around 50k -> 500k MAU and only 2 engineers, GBDTs over tabular features are way more easier to build, debug and explain then deep neural networks or sequence transformers.
+4. **Exploration vs Exploitation** : 
+	- Its feasible to some slots to new games to prevent starving on new games because the recommendation system prefers factors such as user history and relations to friends to determine recommendations.
+5. **Cold Start (brand new user & brand new game)** :
+	 - **New User** : the recommendation system uses moods to determine the next recommendation in case there are at least 3 games logs in the session for new user this can be used to give better recommendation.
+	 - **New Game** : a new game for an already existing user falls back to the the native Cat Boosts's native categorical features until at least there are `>=30 games` to start more clear recommendations
+6. **Continuous Learning** :
+	- **In-session (real-time)** : every swipe updates the live session prefix list that could be stored probably in redis so that the very next swipe can determine the current mood.
+	- **Batch** : user / game counters can refresh at a certain interval everyday to improve the recommendation for the data gathered on that day.
+7. **Explicit Offline vs. Online vs. Storage split** :
+	- **Runs Offline** : tasks such as log deduplication, dual window feature aggregation, and model training
+	- **Runs Online** : Candidate Generation, user / game lookup, batch scoring
+	- **Stored** : static game metadata, friends graphs, pre-computed user / game profiles, trained .cbm models.
 ### Part 4: Measuring Quality
 
 1. **Primary Metric** : 
