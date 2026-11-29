@@ -24,7 +24,7 @@ def resolve_data_dir(here: Path = HERE) -> Path:
 DATA_DIR = resolve_data_dir()
 sys.path.insert(0, str(DATA_DIR))
 
-from common import num, read, relevance  # noqa: E402
+from common import num, read, relevance
 
 ATTRS = ("mechanic", "family", "theme", "art_style", "pace", "difficulty")
 RECENT_DAYS = 7
@@ -446,7 +446,7 @@ def main():
     df = pd.DataFrame(records)
     fit_df, dev_df = df[df["day"] <= 20], df[df["day"] >= 21]
 
-    base_params = dict(iterations=1200, learning_rate=0.03, depth=5, l2_leaf_reg=10.0, random_seed=42, verbose=0)
+    base_params = {"iterations": 1200, "learning_rate": 0.03, "depth": 5, "l2_leaf_reg": 10.0, "random_seed": 42, "verbose": 0}
     m_p1, it_p1 = fit_with_es(cb.CatBoostClassifier, {**base_params, "loss_function": "Logloss"}, fit_df, dev_df, df, "rel1")
     m_log, it_log = fit_with_es(cb.CatBoostRegressor, {**base_params, "loss_function": "RMSE"}, fit_df, dev_df, df, "log_gain")
     m_q90, it_q90 = fit_with_es(cb.CatBoostRegressor, {**base_params, "loss_function": "Quantile:alpha=0.90"}, fit_df, dev_df, df, "log_gain")

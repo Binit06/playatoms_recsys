@@ -7,7 +7,6 @@ from pathlib import Path
 import catboost as cb
 import numpy as np
 import pandas as pd
-from pandas._libs.lib import to_object_array_tuples
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -220,7 +219,7 @@ class DualWindowState:
             "game_id": g,
             "mechanic": gi["mechanic"] or "missing",
             "family": gi["family"] or "missing",
-        "theme": gi["theme"] or "missing",
+            "theme": gi["theme"] or "missing",
             "art_style": gi["art_style"] or "missing",
             "pace": gi["pace"] or "missing",
             "has_leaderboard": gi["has_leaderboard"] or "0",
