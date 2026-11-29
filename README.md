@@ -146,10 +146,11 @@ flowchart TB
 	- **Ranking** : These data are then scored in one batch with Cat Boost.
 	- **Why & Trade Offs** : At around 50k -> 500k MAU and only 2 engineers, GBDTs over tabular features are way more easier to build, debug and explain then deep neural networks or sequence transformers.
 4. **Exploration vs Exploitation** : 
-	- Its feasible to some slots to new games to prevent starving on new games because the recommendation system prefers factors such as user history and relations to friends to determine recommendations.
+	- Instead of a flat new-game quota, use **attribute-initialized Thompson Sampling** on play rate (`Beta(alpha_0 + plays, beta_0 + skips)` initialized from the game's `family + mechanic` prior): new games have wide variance so they win exploration naturally, bad games drop out quickly as skips arrive, and variance shrinks smoothly after ~30–50 impressions.
+	- Log the exposure propensity `p_expose` alongside each impression so offline evaluation and retraining can inverse-propensity weight (`IPS`) samples instead of reinforcing the old feed's popularity bias.
 5. **Cold Start (brand new user & brand new game)** :
-	 - **New User** : the recommendation system uses moods to determine the next recommendation in case there are at least 3 games logs in the session for new user this can be used to give better recommendation.
-	 - **New Game** : a new game for an already existing user falls back to the the native Cat Boosts's native categorical features until at least there are `>=30 games` to start more clear recommendations
+	- **New User (Swipes 1–3 & beyond)** : On Swipe 1 (`0` history, `0` prefix), use `platform`, friend signals (if present), and serve a broad-appeal, low-quick-quit (`g_qq_rate`), moderate-difficulty (`2–3`) game to avoid an early frustration quit. Update Redis after *every* swipe (not just after 3): if Swipe 1 is skipped fast, Swipe 2 jumps to a different `family`/`pace` to probe across genres; once 3+ events exist, prefix features take over.
+	- **New Game** : Falls back to `family`/`mechanic` priors (`g_fam_dev`, `g_mech_dev`), `editorial_stars`, `difficulty`, and CatBoost's native categorical features until Thompson Sampling gathers `>=30` impressions.
 6. **Continuous Learning** :
 	- **In-session (real-time)** : every swipe updates the live session prefix list that could be stored probably in redis so that the very next swipe can determine the current mood.
 	- **Batch** : user / game counters can refresh at a certain interval everyday to improve the recommendation for the data gathered on that day.
